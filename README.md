@@ -111,7 +111,7 @@ The name of the template file used to generate `fail2ban`'s configuration.
     user_shell: /bin/bash
     user_ssh_key: "{{ lookup('file', '../ssh_key') }}"
 
-These are new defaults for the new task that creates a user to be used with `security_ssh_allowed_users` and `security_sudoers_passwordless`. For this new user, we set the desired shell and their SSH key, which must be created previously.
+These are the new default settings for the task that creates the Ansible user. This user will be used with `security_ssh_allowed_users` and `security_sudoers_passwordless`. We set the desired shell and the user's SSH key (which must be created beforehand).
 
 ## Dependencies
 
@@ -126,6 +126,9 @@ None.
         - geerlingguy.security
 
 *Inside `vars/main.yml`*:
+
+    user_name: johndoe
+    user_sshkey: "{{ lookup('file', '.ssh/johndoe.pub') }}"
 
     security_sudoers_passworded:
       - johndoe
