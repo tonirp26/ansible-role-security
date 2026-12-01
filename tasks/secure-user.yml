@@ -1,11 +1,11 @@
 ---
 - name: Create a user for Ansible user with home directory
-  user:
+  ansible.builtin.user:
     name: "{{ user_name }}"
     create_home: true
 
 - name: Adds an SSH key for the new Ansible user
-  authorized_key:
+  ansible.posix.authorized_key:
     user: "{{ user_name }}"
     state: present
     key: "{{ user_ssh_key }}"
